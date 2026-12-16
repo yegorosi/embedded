@@ -8,9 +8,15 @@ unsigned long adcIntervalMs = 1000;
 
 void setup()
 {
-  Serial.begin(115200);
+  Serial.begin(115200);  
   delay(1000);
+
+  analogReadResolution(12);
   pinMode(LED_PIN, OUTPUT);
+
+  digitalWrite(LED_PIN, HIGH);
+  delay(1000);
+  digitalWrite(LED_PIN, LOW);  
 }
 
 void loop()
