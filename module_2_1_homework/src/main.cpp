@@ -56,7 +56,7 @@ private:
 // Контейнер etl::vector з максимальною місткістю на 2 об'єкти Led
 etl::vector<Led, 3> leds;
 
-void toggleLed(Led &led, uint32_t &lastToggleTime);
+void toggleLed(Led &led);
 
 void setup()
 {
@@ -75,19 +75,20 @@ void loop()
 {
   static uint32_t lastToggleTime = 0;
 
-  toggleLed(leds[0], lastToggleTime);
-  toggleLed(leds[1], lastToggleTime);
-  toggleLed(leds[2], lastToggleTime);
-}
-
-void toggleLed(Led &led, uint32_t &lastToggleTime)
-{
-    uint32_t currentTime = millis();
+   uint32_t currentTime = millis();
 
   if ((currentTime - lastToggleTime) >= Config::BLINK_PERIOD_MS)
   {
     lastToggleTime = currentTime;
 
+    toggleLed(leds[0]);
+    toggleLed(leds[1]);
+    toggleLed(leds[2]);
+  }
+}
+
+void toggleLed(Led &led)
+{
     // Використовуємо переданий світлодіод
     if (led.state() == LedState::Off)
     {
@@ -97,5 +98,4 @@ void toggleLed(Led &led, uint32_t &lastToggleTime)
     {
       led.set(LedState::Off);
     }
-  }
 }
