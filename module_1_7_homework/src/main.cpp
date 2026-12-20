@@ -1,10 +1,13 @@
 #include <Arduino.h>
 
-unsigned long previousMillis = 0;
-unsigned long adcIntervalMs = 1000;
-
 #define ADC_PIN PA0
 #define LED_PIN PB0
+
+unsigned long previousMillis = 0;
+const unsigned long adcIntervalMs = 1000;
+const int ADC_THRESHOLD_ON = 4000;
+const int ADC_THRESHOLD_OFF = 500;
+bool ledState = false;
 
 void setup()
 {
@@ -16,7 +19,7 @@ void setup()
 
   digitalWrite(LED_PIN, HIGH);
   delay(1000);
-  digitalWrite(LED_PIN, LOW);  
+  digitalWrite(LED_PIN, LOW);
 }
 
 void loop()
@@ -31,12 +34,14 @@ void loop()
     Serial.print("Value: ");
     Serial.println(adcValue);
 
-     if (adcValue > 4000)
+     if (!ledState && adcValue >= ADC_THRESHOLD_ON)
      {
+      ledState = true;
        digitalWrite(LED_PIN, HIGH);
-     }
-     else   
+     }     
+     else if (ledState && adcValue < ADC_THRESHOLD_OFF)
      {
+       ledState = false;
        digitalWrite(LED_PIN, LOW);
      }
   }
