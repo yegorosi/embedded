@@ -28,20 +28,13 @@ bool pinState = LOW;
 // Опитування потенціометра та розрахунок тривалості імпульсів
 void updatePotentiometer(uint32_t currentTime)
 {  
-  Serial.println("Start updatePotentiometer");
-  Serial.println("currentTime = " + String(currentTime));
-  Serial.println("lastAdcTime = " + String(lastAdcTime));
-
   if (currentTime - lastAdcTime >= Config::ADC_INTERVAL_US)
   {
     lastAdcTime = currentTime;
 
     int adcValue = analogRead(Config::POT_PIN);
-    Serial.println("adcValue = " + String(adcValue));
     highTime = map(adcValue, 0, 4095, 0, Config::PWM_PERIOD_US);
     lowTime = Config::PWM_PERIOD_US - highTime;
-    Serial.println("highTime = " + String(highTime));
-    Serial.println("lowTime = " + String(lowTime));
   }
 }
 
@@ -54,7 +47,6 @@ void updateSoftwarePWM(uint32_t currentTime)
     {
       pinState = LOW;
       digitalWrite(Config::MOTOR_PIN, LOW);
-      Serial.println("Motor pin set to LOW");
     }
     return;
   }
@@ -65,7 +57,6 @@ void updateSoftwarePWM(uint32_t currentTime)
     {
       pinState = HIGH;
       digitalWrite(Config::MOTOR_PIN, HIGH);
-      Serial.println("Motor pin set to HIGH");
     }
     return;
   }
@@ -74,14 +65,12 @@ void updateSoftwarePWM(uint32_t currentTime)
   {
     pinState = LOW;
     digitalWrite(Config::MOTOR_PIN, LOW);
-    Serial.println("Motor pin set to LOW");
     lastSwitchTime = currentTime;
   }
   else if (pinState == LOW && (currentTime - lastSwitchTime >= lowTime))
   {
     pinState = HIGH;
     digitalWrite(Config::MOTOR_PIN, HIGH);
-    Serial.println("Motor pin set to HIGH");
     lastSwitchTime = currentTime;
   }
 }
@@ -91,7 +80,6 @@ void setup()
   Serial.begin(115200);
   delay(1000); 
   analogReadResolution(12);
-  Serial.print("Setup start\n");
   pinMode(Config::MOTOR_PIN, OUTPUT);
   digitalWrite(Config::MOTOR_PIN, LOW);
 }
@@ -102,5 +90,4 @@ void loop()
   uint32_t currentTime = micros();
   updatePotentiometer(currentTime);
   updateSoftwarePWM(currentTime);
-  //delay(3000);
 }
