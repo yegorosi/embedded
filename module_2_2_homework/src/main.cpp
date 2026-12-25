@@ -12,7 +12,7 @@
 namespace Config
 {
   constexpr uint8_t POT_PIN = 4;               // GPIO 4 - ADC1
-  constexpr uint8_t MOTOR_PIN = 15;            // GPIO 15 - PWM
+  constexpr uint8_t MOTOR_PIN = 16;            // GPIO 16 - PWM
   constexpr uint32_t PWM_PERIOD_US = 2000;     // 500 Гц (период 2000 мкс)
   constexpr uint32_t ADC_INTERVAL_US = 100000; // Интервал опроса АЦП (100 мс)
 }
@@ -86,7 +86,6 @@ void setup()
 
 void loop()
 {
-  Serial.print("Loop start\n");
   uint32_t currentTime = micros();
   updatePotentiometer(currentTime);
   updateSoftwarePWM(currentTime);
